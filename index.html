@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SKTM | The Art of the Outdoors</title>
+<meta name="description" content="SKTM creates wooden hiking sticks inspired by nature, craftsmanship and outdoor adventure.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101611;
+  --panel: #18221a;
+  --cream: #f0eee5;
+  --muted: #a2aa9e;
+  --gold: #b9a078;
+  --line: rgba(255,255,255,.13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 7px;
+}
+
+.logo span { color: var(--gold); }
+
+nav {
+  display: flex;
+  gap: 36px;
+}
+
+nav a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #e4e5dc;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.nav-btn {
+  border: 1px solid var(--gold);
+  padding: 12px 20px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.menu {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 780px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  padding: 120px 10% 70px;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(7,15,10,.92), rgba(7,15,10,.22)),
+    linear-gradient(0deg, rgba(7,15,10,.55), transparent),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=2000");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 750px;
+  animation: reveal 1.2s ease;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 8vw, 105px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.hero p {
+  color: #d0d5cc;
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 490px;
+  margin-bottom: 40px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #101611;
+  padding: 17px 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+}
+
+.scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 10%;
+  color: #c5c9bd;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+section { padding: 110px 9%; }
+
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.intro-image {
+  height: 510px;
+  overflow: hidden;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s;
+}
+
+.intro-image:hover img { transform: scale(1.06); }
+
+.intro-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.1;
+  margin: 25px 0;
+}
+
+.small-link {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: inline-block;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+}
+
+.products {
+  background: #18221a;
+}
+
+.center { text-align: center; }
+
+.products-intro {
+  max-width: 600px;
+  margin: 20px auto 55px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: #101611;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.product-card:hover { transform: translateY(-9px); }
+
+.product-image {
+  height: 350px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .7s;
+}
+
+.product-card:hover img { transform: scale(1.08); }
+
+.product-info { padding: 27px; }
+
+.product-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.philosophy {
+  text-align: center;
+  background:
+    linear-gradient(rgba(8,15,10,.82), rgba(8,15,10,.85)),
+    url("https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1600") center/cover;
+}
+
+.philosophy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px,6vw,75px);
+  font-weight: 500;
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.25;
+}
+
+.philosophy h2 span { color: var(--gold); }
+
+.philosophy p {
+  color: #c0c9bc;
+  margin-top: 25px;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.value {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+
+.value .number {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.value h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin: 20px 0 12px;
+}
+
+.value p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.contact {
+  background: #dcd9cb;
+  color: #172019;
+  text-align: center;
+}
+
+.contact .section-label { color: #756442; }
+
+.contact p {
+  color: #62685e;
+  margin: 22px auto 35px;
+  max-width: 500px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.contact .btn {
+  background: #172019;
+  color: white;
+}
+
+.contact .btn:hover {
+  background: #465644;
+}
+
+footer {
+  padding: 45px 8%;
+  background: #0b100c;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.footer-contact {
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 25px;
+  color: #899186;
+  font-size: 11px;
+}
+
+.footer-bottom a { color: var(--gold); }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:850px) {
+  header { padding: 0 6%; }
+  .menu { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    background: #101611;
+    flex-direction: column;
+    padding: 30px;
+    gap: 25px;
+  }
+  nav.active { display: flex; }
+  .nav-btn { display: none; }
+  .intro { grid-template-columns: 1fr; gap: 40px; }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:550px) {
+  .hero { min-height: 700px; }
+  .product-grid,
+  .values { grid-template-columns: 1fr; }
+  section { padding: 75px 7%; }
+  .intro-image { height: 350px; }
+  .product-image { height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">SKTM<span>.</span></a>
+
+  <nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#about">Our Story</a>
+    <a href="#products">Collection</a>
+    <a href="#values">Our Values</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#products" class="nav-btn">EXPLORE SKTM</a>
+
+  <button class="menu" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+</header>
+
+<!-- HERO -->
+
+<main>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE SPIRIT OF EXPLORATION</div>
+
+    <h1>Nature in<br>Every <em>Step.</em></h1>
+
+    <p>
+      Discover the connection between natural wood,
+      thoughtful design and the great outdoors.
+      Meet SKTM — a new perspective on wooden hiking sticks.
+    </p>
+
+    <a href="#products" class="btn">Discover the Collection ↗</a>
+  </div>
+
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</div>
+
+<!-- STORY -->
+
+<section id="about">
+  <div class="intro">
+    <div class="intro-image">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000" alt="Forest landscape">
+    </div>
+
+    <div class="intro-text">
+      <div class="section-label">01 / OUR STORY</div>
+
+      <h2 class="section-title">
+        Inspired by Nature.<br>
+        Made for the Journey.
+      </h2>
+
+      <p>
+        At SKTM, we believe that every journey begins
+        with a single step. Our brand celebrates the
+        beauty of wooden hiking sticks and the timeless
+        connection between people and nature.
+      </p>
+
+      <p>
+        Our vision is to bring natural design,
+        outdoor inspiration and thoughtful craftsmanship
+        together in one experience.
+      </p>
+
+      <a href="#contact" class="small-link">CONNECT WITH SKTM ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+  <div class="center">
+    <div class="section-label">02 / THE COLLECTION</div>
+    <h2 class="section-title">Explore Our World.</h2>
+    <p class="products-intro">
+      A collection inspired by the outdoors,
+      natural textures and the spirit of adventure.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900" alt="Mountain hiking">
+      </div>
+      <div class="product-info">
+        <div class="product-number">COLLECTION 01</div>
+        <h3>The Classic</h3>
+        <p>A timeless concept inspired by traditional wooden hiking sticks.</p>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=900" alt="Forest trail">
+      </div>
+      <div class="product-info">
+        <div class="product-number">COLLECTION 02</div>
+        <h3>The Natural</h3>
+        <p>Celebrating the natural character and texture of wood.</p>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Mountain landscape">
+      </div>
+      <div class="product-info">
+        <div class="product-number">COLLECTION 03</div>
+        <h3>The Explorer</h3>
+        <p>Inspired by the people who love discovering new horizons.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="philosophy">
+  <div class="section-label">03 / OUR PHILOSOPHY</div>
+
+  <h2>
+    The journey is not just about the destination.
+    It's about <span>every step.</span>
+  </h2>
+
+  <p>SKTM — THE ART OF THE OUTDOORS</p>
+</section>
+
+<!-- VALUES -->
+
+<section id="values">
+  <div class="center">
+    <div class="section-label">04 / WHAT DEFINES US</div>
+    <h2 class="section-title">Our Values.</h2>
+  </div>
+
+  <div class="values">
+    <div class="value">
+      <div class="number">01 — NATURE</div>
+      <h3>Natural Inspiration</h3>
+      <p>Our identity is rooted in the beauty of forests, mountains and natural wood.</p>
+    </div>
+
+    <div class="value">
+      <div class="number">02 — DESIGN</div>
+      <h3>Timeless Simplicity</h3>
+      <p>We appreciate clean design and the understated character of natural materials.</p>
+    </div>
+
+    <div class="value">
+      <div class="number">03 — ADVENTURE</div>
+      <h3>Explore More</h3>
+      <p>We celebrate curiosity, exploration and a passion for the outdoors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="section-label">05 / GET IN TOUCH</div>
+
+  <h2 class="section-title">
+    Every Great Journey<br>Starts Here.
+  </h2>
+
+  <p>
+    Interested in SKTM? Have a question about our
+    wooden hiking sticks? We would love to hear from you.
+  </p>
+
+  <a class="btn" href="mailto:legendhassa2156@gmail.com?subject=SKTM%20Inquiry">
+    CONTACT OUR TEAM ↗
+  </a>
+</section>
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">SKTM<span>.</span></div>
+      <p>THE ART OF THE OUTDOORS.</p>
+    </div>
+
+    <div class="footer-contact">
+      <div>GENERAL ENQUIRIES</div>
+      <a href="mailto:legendhassa2156@gmail.com">
+        legendhassa2156@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SKTM. ALL RIGHTS RESERVED.</span>
+    <span>WEBSITE DESIGNER: <a href="mailto:legendhassa2156@gmail.com">FNU HASSAN</a></span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("active");
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>
